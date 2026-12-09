@@ -46,6 +46,16 @@ async function compressImage(file: File, settings: Settings, pool: WebpPool, sig
   if(file.size===0||file.size>MAX_BYTES)throw new Error('图片为空或超过 100 MB');
   const bytes=new Uint8Array(await file.arrayBuffer()),info=identify(bytes),inputMime=info.mime;
   checkStopped();
+  if (inputMime === 'image/webp' && info.preserve === 'animation') {
+    const { width, height } = info;
+    if (!width || !height) throw new Error('WebP 动画尺寸无效');
+    if (width * height > MAX_PIXELS) throw new Error('图片超过 4000 万像素');
+    const optimized = await pool.optimizeAnimation(bytes.buffer, width, height, settings);
+    checkStopped();
+    const keptOriginal = optimized.size >= file.size;
+    const blob = keptOriginal ? file.slice(0, file.size, inputMime) : optimized;
+    return { blob, url: URL.createObjectURL(blob), width, height, keptOriginal, preserved: 'animation' };
+  }
   if(info.preserve){
     let optimized:Uint8Array;
     if(info.preserve==='vector')optimized=new TextEncoder().encode(await optimizeSVG(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));

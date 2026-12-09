@@ -13,9 +13,9 @@ export function SettingsPanel({ settings, change, disabled, output, pendingCount
       </select><Icon name="select" size={13} aria-hidden="true"/></div>
       <p className="field-hint">{settings.lossless ? '无损模式输出 WebP，保留解码像素。' : settings.format === 'image/jpeg' ? '透明区域将填充白色背景。' : settings.format === 'image/png' ? 'PNG 为无损编码，体积可能更大。' : settings.format === 'image/avif' ? 'AVIF 支持透明度，编码可能需要更长时间。' : settings.format === 'image/webp' ? 'WebP 保留透明度，兼顾画质与体积。' : '智能模式会在结果变大时保留原文件。'}</p>
       <div className="field-label quality-label"><label htmlFor="quality">图片质量</label><span>{Math.round(settings.quality * 100)}<small>%</small></span></div>
-      <input style={{ '--range-progress': `${(settings.quality * 100 - 10) / 90 * 100}%` } as CSSProperties} id="quality" type="range" min="10" max="100" step="1" disabled={settings.lossless || settings.format === 'image/png'} value={Math.round(settings.quality * 100)} onChange={e => change({ ...settings, quality: Number(e.target.value) / 100 })}/>
+      <input style={{ '--range-progress': `${(settings.quality * 100 - 10) / 90 * 100}%` } as CSSProperties} id="quality" type="range" min="10" max="100" step="1" disabled={settings.lossless} value={Math.round(settings.quality * 100)} onChange={e => change({ ...settings, quality: Number(e.target.value) / 100 })}/>
       <div className="range-labels"><span>体积更小</span><span>画质更好</span></div>
-      <div className="presets" role="group" aria-label="图片质量预设">{[60, 80, 95].map((quality, i) => <label key={quality} className={Math.round(settings.quality * 100) === quality ? 'selected' : ''}><input type="radio" name="quality-preset" value={quality} checked={Math.round(settings.quality * 100) === quality} disabled={settings.lossless || settings.format === 'image/png'} onChange={() => change({ ...settings, quality: quality / 100 })}/><span>{['优先体积', '均衡', '优先画质'][i]}</span></label>)}</div>
+      <div className="presets" role="group" aria-label="图片质量预设">{[60, 80, 95].map((quality, i) => <label key={quality} className={Math.round(settings.quality * 100) === quality ? 'selected' : ''}><input type="radio" name="quality-preset" value={quality} checked={Math.round(settings.quality * 100) === quality} disabled={settings.lossless} onChange={() => change({ ...settings, quality: quality / 100 })}/><span>{['优先体积', '均衡', '优先画质'][i]}</span></label>)}</div>
       <div className="divider"/>
       <label className="field-label" htmlFor="width">最大宽度</label>
       <div className="native-select"><select id="width" value={settings.lossless ? 0 : settings.maxWidth} disabled={settings.lossless} onChange={e => change({ ...settings, maxWidth: Number(e.target.value) })}>
@@ -30,7 +30,7 @@ export function SettingsPanel({ settings, change, disabled, output, pendingCount
       </select><Icon name="select" size={13} aria-hidden="true"/></div>
       <p className="field-hint">自动按 CPU 核心数与待处理数量推荐，预留系统资源；大图可手动降低并发。</p>
       <label className="switch-row"><span><strong>无损模式</strong><small>保留像素与原始尺寸</small></span><input type="checkbox" role="switch" checked={settings.lossless} onChange={e => change({ ...settings, lossless: e.target.checked })}/></label>
-      <p className="field-hint format-scope">格式、质量、尺寸仅作用于静态位图。SVG、GIF、APNG 按原格式优化，保留矢量或动画。</p>
+      <p className="field-hint format-scope">动画 WebP 按质量或无损模式压缩，保留原格式和尺寸。SVG、GIF、APNG 按原格式优化。</p>
     </fieldset>
     <div className="divider"/>
     <div className="field-label">输出位置</div>

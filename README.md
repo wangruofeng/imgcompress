@@ -16,6 +16,8 @@
 
 Mac 安装包使用 ad-hoc 签名，尚未经过 Apple 公证。Windows 版需要 Microsoft Edge WebView2 Runtime。
 
+动画 WebP 压缩从 v0.3.3 起提供。
+
 ![ImgCompress 批量压缩结果：4 张图片转为 WebP，总体积从 8.73 MB 降至 643.0 KB](docs/screenshots/batch-light-v0.3.0.png)
 
 ## 为什么用它
@@ -40,10 +42,11 @@ Mac 用户打开 DMG，将 ImgCompress 拖入 Applications。Windows 用户运�
 | 图片类型 | 支持的处理方式 |
 | --- | --- |
 | JPG / PNG / WebP / AVIF | 静态图片互转、压缩与等比例缩小 |
+| 动画 WebP | 逐帧压缩，保留尺寸、帧时序、循环和透明度，支持质量调节与无损模式 |
 | SVG | 优化源码，保留矢量；仅支持无脚本、外链等内容的独立 SVG |
 | GIF / APNG | 移除非视觉附加元数据，保留动画帧、时序、循环与透明度 |
 
-SVG、GIF、APNG 不应用格式、质量与尺寸设置，优化后体积可能不变。PNG 质量滑块不生效；WebP 无损模式保留解码像素及原尺寸，但不保证文件更小。暂不支持 HEIC、动画 WebP 和动画 AVIF。
+SVG、GIF、APNG 按原格式优化。质量设置适用于有损编码，包括动画 WebP。动画 WebP 压缩后若未变小，会保留原文件。WebP 无损模式保留解码像素及原尺寸。暂不支持 HEIC 和动画 AVIF。
 
 单批最多 200 张，单张最大 100 MB、解码后最多 4000 万像素。[查看完整功能边界](docs/reference.md#功能与边界)。
 

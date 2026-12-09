@@ -1,3 +1,5 @@
+import { readUint24, webpChunks } from './webp-container.ts';
+
 export interface FormatInfo { mime: string; preserve?: 'vector' | 'animation'; width?: number; height?: number }
 const text = (data: Uint8Array, start: number, length: number) => String.fromCharCode(...data.subarray(start,start+length));
 export interface PngChunk { type: string; start: number; end: number }
@@ -34,11 +36,26 @@ export function identify(data: Uint8Array): FormatInfo {
   if(data.length>=13 && ['GIF87a','GIF89a'].includes(text(data,0,6)))return {mime:'image/gif',preserve:'animation',width:view.getUint16(6,true),height:view.getUint16(8,true)};
   if(data.length>=3 && data[0]===255 && data[1]===216 && data[2]===255)return {mime:'image/jpeg'};
   if(data.length>=12 && text(data,0,4)==='RIFF' && text(data,8,4)==='WEBP'){
-    for(let offset=12;offset+8<=data.length;){
-      const kind=text(data,offset,4),length=view.getUint32(offset+4,true);
-      if(offset+8+length>data.length)throw new Error('WebP 数据块损坏');
-      if(kind==='ANIM'||kind==='ANMF'||(kind==='VP8X'&&length>0&&(data[offset+8]&2)))throw new Error('暂不支持动画 WebP，请使用 GIF 或 APNG');
-      offset+=8+length+(length%2);
+    let canvas: { width: number; height: number } | undefined;
+    let animationHeader = false;
+    let frames = 0;
+    for (const { type, payload } of webpChunks(data)) {
+      if (type === 'VP8X') {
+        if (payload.length !== 10) throw new Error('WebP 扩展文件头无效');
+        if (payload[0] & 2) canvas = { width: readUint24(payload, 4) + 1, height: readUint24(payload, 7) + 1 };
+      }
+      if (type === 'ANIM') {
+        if (!canvas || animationHeader || payload.length !== 6) throw new Error('WebP 动画头无效');
+        animationHeader = true;
+      }
+      if (type === 'ANMF') {
+        if (!animationHeader || payload.length < 24) throw new Error('WebP 动画帧不完整');
+        frames++;
+      }
+    }
+    if (canvas) {
+      if (!frames) throw new Error('WebP 缺少动画帧');
+      return { mime: 'image/webp', preserve: 'animation', ...canvas };
     }
     return {mime:'image/webp'};
   }

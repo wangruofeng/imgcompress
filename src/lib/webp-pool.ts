@@ -23,6 +23,14 @@ export class WebpPool {
     const result=await this.enqueue(request);
     if(!(result instanceof Blob))throw new Error('编码线程返回数据无效');return result;
   };
+  async optimizeAnimation(buffer: ArrayBuffer, width: number, height: number, settings: Settings): Promise<Blob> {
+    const result = await this.enqueue({
+      kind: 'optimize-animated-webp', buffer, width, height,
+      quality: settings.quality, lossless: settings.lossless,
+    });
+    if (!(result instanceof Blob)) throw new Error('编码线程返回数据无效');
+    return result;
+  }
   decode = async (buffer:ArrayBuffer):Promise<ImageData> => {
     const result=await this.enqueue({kind:'decode-avif',buffer});
     if(result instanceof Blob)throw new Error('解码线程返回数据无效');return result;
