@@ -13,6 +13,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-238636?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
+<p align="center">其他版本 · <a href="https://img-compress.wangruofeng007.com/">网页版</a>（<a href="https://github.com/wangruofeng/img-compress">源码</a>） · <a href="https://github.com/wangruofeng/imgcompress-macos">macOS 原生版</a></p>
+
 ## Mac 宣传片
 
 https://github.com/user-attachments/assets/4f617bfe-404d-443b-b4f4-374a3c46237a
