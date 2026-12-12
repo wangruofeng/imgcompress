@@ -1,6 +1,6 @@
 <h1 align="center">
   <img src="public/logo.svg" alt="ImgCompress Logo" width="96" height="96"><br>
-  ImgCompress
+  ImgCompress Desktop
 </h1>
 
 <p align="center"><strong>图片轻一点，工作快一点。</strong></p>
@@ -8,12 +8,12 @@
 <p align="center">一款轻量的 macOS 和 Windows 图片压缩与格式转换工具。拖入图片，批量处理，一次导出；图片全程留在你的电脑上，离线可用。</p>
 
 <p align="center">
-  <a href="https://github.com/wangruofeng/imgcompress/releases/latest"><img src="https://img.shields.io/github/v/release/wangruofeng/imgcompress?label=release&amp;style=flat-square&amp;color=2f6bff" alt="最新版本"></a>
-  <a href="https://github.com/wangruofeng/imgcompress/releases"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-52647d?style=flat-square" alt="支持 macOS 和 Windows"></a>
+  <a href="https://github.com/wangruofeng/imgcompress-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/wangruofeng/imgcompress-desktop?label=release&amp;style=flat-square&amp;color=2f6bff" alt="最新版本"></a>
+  <a href="https://github.com/wangruofeng/imgcompress-desktop/releases"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-52647d?style=flat-square" alt="支持 macOS 和 Windows"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-238636?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
-<p align="center">其他版本 · <a href="https://img-compress.wangruofeng007.com/">网页版</a>（<a href="https://github.com/wangruofeng/img-compress">源码</a>） · <a href="https://github.com/wangruofeng/imgcompress-macos">macOS 原生版</a></p>
+<p align="center">其他版本 · <a href="https://img-compress.wangruofeng007.com/">ImgCompress Web</a>（<a href="https://github.com/wangruofeng/imgcompress-web">源码</a>） · <a href="https://github.com/wangruofeng/imgcompress-macos">ImgCompress Native (macOS)</a></p>
 
 ## Mac 宣传片
 
@@ -29,11 +29,11 @@ https://github.com/user-attachments/assets/4f617bfe-404d-443b-b4f4-374a3c46237a
 
 | 平台 | 安装包 |
 | --- | --- |
-| macOS 12+ · Apple Silicon（M 系列） | [下载 ARM64 DMG](https://github.com/wangruofeng/imgcompress/releases/download/v0.3.1/imgcompress-0.3.1-arm64.dmg) |
-| macOS 12+ · Intel | [下载 Intel DMG](https://github.com/wangruofeng/imgcompress/releases/download/v0.3.1/imgcompress-0.3.1-amd64.dmg) |
-| Windows x64 · Intel / AMD | [下载 Windows 安装程序](https://github.com/wangruofeng/imgcompress/releases/download/v0.3.1/imgcompress-setup-0.3.1-amd64.exe) |
+| macOS 12+ · Apple Silicon（M 系列） | [下载 ARM64 DMG](https://github.com/wangruofeng/imgcompress-desktop/releases/download/v0.3.1/imgcompress-0.3.1-arm64.dmg) |
+| macOS 12+ · Intel | [下载 Intel DMG](https://github.com/wangruofeng/imgcompress-desktop/releases/download/v0.3.1/imgcompress-0.3.1-amd64.dmg) |
+| Windows x64 · Intel / AMD | [下载 Windows 安装程序](https://github.com/wangruofeng/imgcompress-desktop/releases/download/v0.3.1/imgcompress-setup-0.3.1-amd64.exe) |
 
-[更新记录](https://github.com/wangruofeng/imgcompress/releases/tag/v0.3.1) · [SHA-256 校验](https://github.com/wangruofeng/imgcompress/releases/download/v0.3.1/SHA256SUMS.txt)
+[更新记录](https://github.com/wangruofeng/imgcompress-desktop/releases/tag/v0.3.1) · [SHA-256 校验](https://github.com/wangruofeng/imgcompress-desktop/releases/download/v0.3.1/SHA256SUMS.txt)
 
 Mac 安装包使用 ad-hoc 签名，尚未经过 Apple 公证。Windows 版需要 Microsoft Edge WebView2 Runtime。
 
@@ -108,7 +108,7 @@ npm run build
 
 ## 作者
 
-由 [Ruofeng Wang（wangruofeng）](https://github.com/wangruofeng) 开发与维护。[X @oneruofeng](https://x.com/oneruofeng) · [GitHub 项目](https://github.com/wangruofeng/imgcompress) · [反馈问题](https://github.com/wangruofeng/imgcompress/issues)
+由 [Ruofeng Wang（wangruofeng）](https://github.com/wangruofeng) 开发与维护。[X @oneruofeng](https://x.com/oneruofeng) · [GitHub 项目](https://github.com/wangruofeng/imgcompress-desktop) · [反馈问题](https://github.com/wangruofeng/imgcompress-desktop/issues)
 
 ## 开源与来源
 

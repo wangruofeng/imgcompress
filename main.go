@@ -147,11 +147,11 @@ func main() {
 						ApplicationName:    "ImgCompress",
 						ApplicationVersion: mygo.App.Version(),
 						Copyright:          "© 2026 Ruofeng Wang",
-						Credits:            "图片轻一点，工作快一点。\n\n作者：Ruofeng Wang（wangruofeng）\nGitHub：https://github.com/wangruofeng/imgcompress",
+						Credits:            "图片轻一点，工作快一点。\n\n作者：Ruofeng Wang（wangruofeng）\nGitHub：https://github.com/wangruofeng/imgcompress-desktop",
 					})
 				}},
 				{Label: "在 GitHub 上查看项目…", Click: func(_ *mygo.MenuItem, _ *mygo.Window) {
-					if err := mygo.Shell.OpenExternal("https://github.com/wangruofeng/imgcompress"); err != nil {
+					if err := mygo.Shell.OpenExternal("https://github.com/wangruofeng/imgcompress-desktop"); err != nil {
 						log.Println("无法打开 GitHub：", err)
 					}
 				}},
